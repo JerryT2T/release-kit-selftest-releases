@@ -1,0 +1,47 @@
+name: selftest
+on:
+  workflow_dispatch:
+    inputs:
+      version: { required: true, type: string }
+      channel: { required: true, type: string }
+      mode:    { required: true, type: string }
+permissions:
+  contents: write
+jobs:
+  build:
+    if: inputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir dist
+          echo "installer ${{ inputs.version }}" > dist/Dummy-Setup-x64.exe
+          echo "zip ${{ inputs.version }}" > dist/Dummy-portable-x64.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist/*, if-no-files-found: error }
+  publish:
+    needs: build
+    uses: JerryT2T/release-kit/.github/workflows/publish.yml@feat/release-kit-v1
+    with:
+      app-id: dummy
+      display-name: Dummy
+      release-repo: JerryT2T/release-kit-selftest-releases
+      channel: ${{ inputs.channel }}
+      version: ${{ inputs.version }}
+      source-tag: ${{ inputs.channel }}/v${{ inputs.version }}
+      source-commit: ${{ github.sha }}
+      artifact-name: dist
+      files: |
+        Dummy-Setup-x64.exe
+        Dummy-portable-x64.zip
+      kit-ref: feat/release-kit-v1
+    secrets:
+      RELEASES_TOKEN: ${{ github.token }}
+  promote:
+    if: inputs.mode == 'promote'
+    uses: JerryT2T/release-kit/.github/workflows/promote.yml@feat/release-kit-v1
+    with:
+      release-repo: JerryT2T/release-kit-selftest-releases
+      version: ${{ inputs.version }}
+      kit-ref: feat/release-kit-v1
+    secrets:
+      RELEASES_TOKEN: ${{ github.token }}
