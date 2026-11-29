@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "app": "dummy",
+  "name": "Dummy",
+  "version": "0.1.0",
+  "channel": "stable",
+  "tag": "v0.1.0",
+  "sourceRepo": "JerryT2T/x",
+  "sourceCommit": "0123456789abcdef",
+  "publishedAt": "2026-11-29T09:48:14.051Z",
+  "notesUrl": "https://github.com/JerryT2T/release-kit-selftest-releases/releases/tag/v0.1.0",
+  "assets": [
+    {
+      "name": "Dummy-Setup-x64.exe",
+      "kind": "installer",
+      "size": 5,
+      "sha256": "7900654cf5536e3afce13fb710821b28ea48b41df84803589902c24edfafe97d",
+      "url": "https://github.com/JerryT2T/release-kit-selftest-releases/releases/download/v0.1.0/Dummy-Setup-x64.exe"
+    },
+    {
+      "name": "Dummy-portable-x64.zip",
+      "kind": "portable",
+      "size": 5,
+      "sha256": "371994b6b9ee56fb9667a73f2fe3fcca86725dc068b6c28a452a4afcfda11360",
+      "url": "https://github.com/JerryT2T/release-kit-selftest-releases/releases/download/v0.1.0/Dummy-portable-x64.zip"
+    }
+  ],
+  "promotedFrom": "alpha",
+  "promotedAt": "2026-11-29T09:48:42.113Z"
+}
