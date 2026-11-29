@@ -35,7 +35,7 @@ jobs:
         Dummy-portable-x64.zip
       kit-ref: feat/release-kit-v1
     secrets:
-      RELEASES_TOKEN: ${{ github.token }}
+      RELEASES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   promote:
     if: inputs.mode == 'promote'
     uses: JerryT2T/release-kit/.github/workflows/promote.yml@feat/release-kit-v1
@@ -44,4 +44,4 @@ jobs:
       version: ${{ inputs.version }}
       kit-ref: feat/release-kit-v1
     secrets:
-      RELEASES_TOKEN: ${{ github.token }}
+      RELEASES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
